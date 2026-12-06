@@ -140,7 +140,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/chowdarym_adfs1@outlook.com/Project-ADF-Databricks-Caresync-code/Landing_to_bronze",
+					"notebookPath": "/Users/chowdarym.adfs2@outlook.com/Project-ADF-Databricks-Caresync-code/Landing_to_bronze",
 					"baseParameters": {
 						"source_system": {
 							"value": "@activity('read table details').output.firstRow.source_system",
@@ -181,7 +181,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/chowdarym_adfs1@outlook.com/Project-ADF-Databricks-Caresync-code/bronze_to_silver",
+					"notebookPath": "/Users/chowdarym.adfs2@outlook.com/Project-ADF-Databricks-Caresync-code/bronze_to_silver",
 					"baseParameters": {
 						"Landing Timestamp": {
 							"value": "@variables('start_time')",
@@ -211,8 +211,8 @@
 				],
 				"policy": {
 					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
+					"retry": 2,
+					"retryIntervalInSeconds": 5,
 					"secureOutput": false,
 					"secureInput": false
 				},
