@@ -1,0 +1,16 @@
+{
+	"name": "ADFcaresynce1",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "7b3f8bba-2f26-4955-b494-7bdfa5553152",
+		"tenantId": "52e2c8e7-af12-49c6-bd40-5e8b38bba2af"
+	}
+}
