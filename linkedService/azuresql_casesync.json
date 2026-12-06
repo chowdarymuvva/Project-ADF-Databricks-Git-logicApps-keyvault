@@ -4,7 +4,7 @@
 		"annotations": [],
 		"type": "AzureSqlDatabase",
 		"typeProperties": {
-			"server": "caresyyncsqlserver.database.windows.net",
+			"server": "caresyyncsqlserver1.database.windows.net",
 			"database": "caresync",
 			"encrypt": "mandatory",
 			"trustServerCertificate": false,
