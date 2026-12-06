@@ -12,7 +12,8 @@
 					"type": "LinkedServiceReference"
 				},
 				"secretName": "azure-databrics-token"
-			}
+			},
+			"existingClusterId": "1122-104108-u6thc6g2"
 		}
 	},
 	"type": "Microsoft.DataFactory/factories/linkedservices"
