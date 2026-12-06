@@ -1,0 +1,105 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "ADFcaresynce1"
+		},
+		"LS_ADLS_SystemAssignedManagedIdentity_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://caresynstoageaccount1.dfs.core.windows.net/"
+		},
+		"Neon_caresysc_postgressql_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-curly-unit-aoafziq2-pooler.c-2.ap-southeast-1.aws.neon.tech"
+		},
+		"Neon_caresysc_postgressql_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"Neon_caresysc_postgressql_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"adf_keyvault_access_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://kvltcaresynckeyvault1.vault.azure.net/"
+		},
+		"azuresql_casesync_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "caresyyncsqlserver1.database.windows.net"
+		},
+		"azuresql_casesync_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "caresync"
+		},
+		"azuresql_casesync_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "serveradmin"
+		},
+		"cluster_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1122-104108-u6thc6g2"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "ADFcaresynce1_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_ADLS_SystemAssignedManagedIdentity_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_SystemAssignedManagedIdentity_properties_typeProperties_url')]"
+					},
+					"adf_keyvault_access_properties_typeProperties_baseUrl": {
+						"value": "[parameters('adf_keyvault_access_properties_typeProperties_baseUrl')]"
+					},
+					"Neon_caresysc_postgressql_properties_typeProperties_server": {
+						"value": "[parameters('Neon_caresysc_postgressql_properties_typeProperties_server')]"
+					},
+					"Neon_caresysc_postgressql_properties_typeProperties_database": {
+						"value": "[parameters('Neon_caresysc_postgressql_properties_typeProperties_database')]"
+					},
+					"Neon_caresysc_postgressql_properties_typeProperties_username": {
+						"value": "[parameters('Neon_caresysc_postgressql_properties_typeProperties_username')]"
+					},
+					"azuresql_casesync_properties_typeProperties_server": {
+						"value": "[parameters('azuresql_casesync_properties_typeProperties_server')]"
+					},
+					"azuresql_casesync_properties_typeProperties_database": {
+						"value": "[parameters('azuresql_casesync_properties_typeProperties_database')]"
+					},
+					"azuresql_casesync_properties_typeProperties_userName": {
+						"value": "[parameters('azuresql_casesync_properties_typeProperties_userName')]"
+					},
+					"cluster_AzureDatabricks_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('cluster_AzureDatabricks_properties_typeProperties_existingClusterId')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}

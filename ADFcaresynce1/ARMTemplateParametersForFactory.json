@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "ADFcaresynce1"
+		},
+		"LS_ADLS_SystemAssignedManagedIdentity_properties_typeProperties_url": {
+			"value": "https://caresynstoageaccount1.dfs.core.windows.net/"
+		},
+		"Neon_caresysc_postgressql_properties_typeProperties_server": {
+			"value": "ep-curly-unit-aoafziq2-pooler.c-2.ap-southeast-1.aws.neon.tech"
+		},
+		"Neon_caresysc_postgressql_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"Neon_caresysc_postgressql_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"adf_keyvault_access_properties_typeProperties_baseUrl": {
+			"value": "https://kvltcaresynckeyvault1.vault.azure.net/"
+		},
+		"azuresql_casesync_properties_typeProperties_server": {
+			"value": "caresyyncsqlserver1.database.windows.net"
+		},
+		"azuresql_casesync_properties_typeProperties_database": {
+			"value": "caresync"
+		},
+		"azuresql_casesync_properties_typeProperties_userName": {
+			"value": "serveradmin"
+		},
+		"cluster_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"value": "1122-104108-u6thc6g2"
+		}
+	}
+}
