@@ -110,7 +110,7 @@
 								{
 									"activity": "injust from source to silver",
 									"dependencyConditions": [
-										"Succeeded"
+										"Failed"
 									]
 								}
 							],
@@ -131,7 +131,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "update ctrl.audit_log set status='FAILED' , end_time=sysutcdatetime() , records_written=50\nwhere adf_run_id='@{pipeline().parameters.adf_run_id}'",
+											"value": "update ctrl.audit_log set status='FAILED' , end_time=sysutcdatetime() , records_written=0\nwhere adf_run_id='@{pipeline().parameters.adf_run_id}'",
 											"type": "Expression"
 										}
 									}
